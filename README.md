@@ -22,10 +22,13 @@
 ## Install
 
 ```bash
-git clone https://github.com/yourusername/recon-pipeline
+git clone https://github.com/Rohit-1496/recon-pipeline
 cd recon-pipeline
 sudo bash install.sh
+bash
 source ~/.bashrc
+python3 -m venv venv
+source venv/bin/activate
 pip3 install -r requirements.txt
 ```
 
