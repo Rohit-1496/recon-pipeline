@@ -1,0 +1,115 @@
+# ============================================================
+#  ReconPipeline Configuration
+# ============================================================
+
+target:
+  domain: ""              # Set via CLI: -d domain.com
+  output_dir: "results"   # Base output directory
+
+# ─── Thread Settings ────────────────────────────────────────
+threads:
+  subdomain_enum:  8      # Parallel subdomain tools
+  httpx_probing:   50     # Concurrent HTTP probes
+  port_scan:       10     # Parallel nmap host scans
+  js_analysis:     20     # Concurrent JS file downloads
+  endpoint_crawl:  10     # Parallel crawlers per host
+
+# ─── Port Scan Settings ─────────────────────────────────────
+ports:
+  naabu_top:       3000   # Top N ports for naabu
+  masscan_rate:    10000  # Packets/sec for masscan
+  nmap_timing:     4      # nmap -T timing (1-5)
+
+# ─── Wordlists ──────────────────────────────────────────────
+wordlists:
+  subdomains:  "/usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt"
+  directories: "/usr/share/seclists/Discovery/Web-Content/common.txt"
+  parameters:  "/usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt"
+
+# ─── API Keys (optional but makes recon better) ─────────────
+apis:
+  shodan:      ""         # https://shodan.io
+  virustotal:  ""         # https://virustotal.com
+  github:      ""         # GitHub personal access token
+  chaos:       ""         # https://chaos.projectdiscovery.io
+
+# ─── Tool Paths ─────────────────────────────────────────────
+tools:
+  secretfinder:  "/opt/SecretFinder/SecretFinder.py"
+  linkfinder:    "/opt/LinkFinder/linkfinder.py"
+  paramspider:   "/opt/ParamSpider/paramspider.py"
+  resolvers:     "/tmp/resolvers.txt"
+
+# ─── Interesting Path Patterns (for URL categorization) ─────
+interesting_paths:
+  - "/admin"
+  - "/login"
+  - "/dashboard"
+  - "/api/"
+  - "/graphql"
+  - "/swagger"
+  - "/actuator"
+  - "/.env"
+  - "/backup"
+  - "/config"
+  - "/upload"
+  - "/internal"
+  - "/debug"
+  - "/test"
+  - "/staging"
+  - "/dev/"
+  - "/phpinfo"
+  - "/wp-admin"
+  - "/.git"
+  - "/server-status"
+  - "/metrics"
+  - "/health"
+  - "/oauth"
+  - "/token"
+  - "/reset"
+  - "/.htaccess"
+  - "/console"
+  - "/manage"
+  - "/secret"
+  - "/private"
+
+# ─── Subdomain Takeover Fingerprints ────────────────────────
+takeover_fingerprints:
+  github.io:          "There isn't a GitHub Pages site here"
+  herokuapp.com:      "No such app"
+  shopify.com:        "Sorry, this shop is currently unavailable"
+  s3.amazonaws.com:   "NoSuchBucket"
+  fastly.net:         "Fastly error: unknown domain"
+  azurewebsites.net:  "404 Web Site not found"
+  surge.sh:           "project not found"
+  netlify.app:        "Not Found"
+  ghost.io:           "The thing you were looking for is no longer here"
+  pantheon.io:        "The site you were looking for couldn't be found"
+  zendesk.com:        "Help Center Closed"
+  readme.io:          "Project doesnt exist"
+
+# ─── Notifications (optional) ───────────────────────────────
+notifications:
+  telegram:
+    enabled:  false
+    bot_token: ""
+    chat_id:   ""
+  slack:
+    enabled:  false
+    webhook:  ""
+
+# ─── Report Settings ────────────────────────────────────────
+report:
+  formats:    ["html", "json", "txt"]
+  theme:      "dark"      # dark / light
+  open_browser: true      # Auto-open report when done
+
+# ─── Phases to run (set false to skip) ──────────────────────
+phases:
+  subdomains:   true
+  probing:      true
+  ports:        true
+  endpoints:    true
+  js_analysis:  true
+  cve_matching: true
+  report:       true
